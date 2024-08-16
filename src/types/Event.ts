@@ -1,0 +1,20 @@
+export type Event = {
+          event_hostLName: string,
+          event_hostFName: string,
+          event_date: Date,
+          event_time: string,
+          event_kosher: boolean,
+          event_foodType: string,
+          event_location: Address,
+          event_price: number | string,
+          event_warning?: string,
+      }
+      export type Address={
+          city:string,
+          street_Name:string,
+          street_Num:number | string,
+          appartment_Num:number | string,
+          appartment_Floor:number | string,  
+      }
+      
+      
