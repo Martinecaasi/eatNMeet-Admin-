@@ -1,10 +1,15 @@
-import React, { useState } from 'react';
-import "../styles/register.css"
+import React, { useContext, useState } from 'react';
+import "../styles/register.css";
+import { MainContext } from '../context /mainContext';
 
+export default async function Register() {
 
-const Register= () => {
+  function generateRandomCustomerNum() {
+    return Math.floor(100000 + Math.random() * 900000); // making a random costumer number
+  }
+  const{userRegister}=useContext<any>(MainContext);
   const [user, setUser] = useState<any>({
-    costumerNum: '',
+    costumerNum: generateRandomCustomerNum(),
     user_id: '',
     user_lstName: '',
     user_firstName: '',
@@ -30,23 +35,23 @@ const Register= () => {
     appartment_Floor: 'Floor',
   });
 
-  const handleUserChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  function handleUserChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
     setUser((prevUser: any) => ({
       ...prevUser,
       [name]: value,
     }));
-  };
+  }
 
-  const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  function handleAddressChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
     setAddress((prevAddress: any) => ({
       ...prevAddress,
       [name]: value,
     }));
-  };
+  }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const userWithDateObject = {
       ...user,
@@ -54,7 +59,15 @@ const Register= () => {
     };
     console.log('User:', userWithDateObject);
     console.log('Address:', address);
-  };
+  }
+
+  const response=await userRegister(user);
+  if(response){
+    console.log('User Register',response);
+  }else{
+    console.log('error');
+  }
+
   return (
     <form onSubmit={handleSubmit}>
       <h2>Register</h2>
@@ -167,6 +180,4 @@ const Register= () => {
       <button type="submit">Submit</button>
     </form>
   );
-};
-
-export default Register;
+}

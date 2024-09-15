@@ -1,7 +1,7 @@
 export type user={
-          costumerNum:number,
+          costumerNum?:number,
           user_id:number,
-          user_lstName:string,
+          user_lastName:string,
           user_firstName:string,
           user_address:Address,
           user_email:string,

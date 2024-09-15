@@ -1,36 +1,133 @@
-import { createContext, useState, useEffect } from 'react';
-import { user } from '../types/User';
+import React from 'react';
+import { createContext, useState } from 'react';
+import {CreateUser,CreateEvent} from '../api.ts';
+import { Address, user } from '../types/User';
+import { Event } from '../types/Event.ts';
 
 export const MainContext = createContext({});
 
-export default function MainContextProvider({children}:any){
-function userRegister(newUser:{id:any;lastname:any;firstname:any;email:any;password:any;birthdate:any;image:any;phoneNumber:any;allergies:any;kosher:any;address:any;}){
-    const { id ,lastname,firstname,email,password,bithdate,image,phoneNumber,allergies,kosher,address}=newUser;
+export default function MainContextProvider({ children }: any) {
+  const [users, setUsers] = useState<user[]>([]);
+  const [events, setEvents] = useState<Event[]>([]);
 
-    const isValidId=(id:number| undefined)=>{
-          if(id&& typeof id==='number'){
-                    return id>0&& id<=9;
-          }
-          return false;
-    };
-    const isValidLastName=(lastname:string|undefined)=>{
-          if(lastname && typeof lastname==='string'){
-                    return lastname.trim().length>0&&lastname.trim().length<=50&&/^[a-zA-Z]+$/.test(lastname);
-          }
-          return false;
-    };
-    const isValidFirstName=(firstname:string|undefined)=>{
-          if(firstname && typeof firstname==='string'){
-                    return firstname.trim().length>0&&firstname.trim().length<=50&&/^[a-zA-Z]+$/.test(firstname);
-          }
-          return false;
-    };
+  //register
+  const userRegister = async (newUser: {
+    user_id: number;
+    user_lastName: string;
+    user_firstName: string;
+    user_email: string;
+    user_password: string;
+    user_birthdate: Date;
+    user_image: string;
+    user_phoneNumber: string;
+    user_allergies: string;
+    user_kosher: boolean;
+    user_address: Address;
+  }) => {
+    const isValidId = (user_id: number) => user_id > 0 && user_id <= 9;
 
+    const isValidEmail = (user_email: string) =>
+      /^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$/.test(user_email);
+
+    const isValidFirstname = (user_firstName: string) =>
+      user_firstName.length > 0 && user_firstName.length <= 20;
+
+    const isValidLastname = (user_lastName: string) =>
+      user_lastName.length > 0 && user_lastName.length <= 20;
+
+    const isValidPassword = (user_password: string) =>
+      user_password.length > 0 && user_password.length <= 12;
+
+    const isValidBirthdate = (user_birthdate: Date) =>
+      user_birthdate instanceof Date;
+
+    const isValidImage = (user_image: string) => user_image.length > 0;
+
+    const isValidPhoneNumber = (user_phoneNumber: string) =>
+      user_phoneNumber.length > 0 && user_phoneNumber.length <= 10;
+
+    const isValidAllergies = (user_allergies: string) => user_allergies.length > 0;
+
+    const isValidKosher = (user_kosher: boolean) => typeof user_kosher === 'boolean';
+
+    const isValidAddress = (user_address: Address) => typeof user_address === 'object';
+
+    if (
+      isValidId(newUser.user_id) &&
+      isValidEmail(newUser.user_email) &&
+      isValidFirstname(newUser.user_firstName) &&
+      isValidLastname(newUser.user_lastName) &&
+      isValidPassword(newUser.user_password) &&
+      isValidBirthdate(newUser.user_birthdate) &&
+      isValidImage(newUser.user_image) &&
+      isValidPhoneNumber(newUser.user_phoneNumber) &&
+      isValidAllergies(newUser.user_allergies) &&
+      isValidKosher(newUser.user_kosher) &&
+      isValidAddress(newUser.user_address)
+    ) {
+      try {
+        const response = await CreateUser('register', newUser); 
+        setUsers([...users, newUser]);  
+        return response;
+      } catch (error) {
+        console.error('Error registering user:', error);
+        return null;
+      }
+    } else {
+      console.log('Validation failed');
+      return null;
+    }
+  };
+
+  //Make an Event 
+  const validateAndSubmitEvent = async (newEvent: Event) => {
+    const isValidHostName = (name: string) => name.length > 0 && name.length <= 20;
+
+    const isValidDate = (event_date: Date) => event_date instanceof Date && !isNaN(event_date.getTime());
+
+    const isValidTime = (event_time: string) => event_time.length > 0;
+
+    const isValidFoodType = (foodType: string) => foodType.length > 0;
+
+    const isValidPrice = (event_price: string | number) =>
+      typeof event_price === 'number' && event_price >= 0;
+
+    const isValidLocation = (event_location: Address) =>
+      typeof event_location === 'object' &&
+      event_location.city.length > 0 &&
+      event_location.street_Name.length > 0 &&
+      (typeof event_location.street_Num === 'string' || typeof event_location.street_Num === 'number') &&
+      (typeof event_location.appartment_Num === 'string' || typeof event_location.appartment_Num === 'number') &&
+      (typeof event_location.appartment_Floor === 'string' || typeof event_location.appartment_Floor === 'number');
+
+    if (
+      isValidHostName(newEvent.event_hostFName) &&
+      isValidHostName(newEvent.event_hostLName) &&
+      isValidDate(newEvent.event_date) &&
+      isValidTime(newEvent.event_time) &&
+      isValidFoodType(newEvent.event_foodType) &&
+      isValidPrice(newEvent.event_price) &&
+      isValidLocation(newEvent.event_location)
+    ) {
+      try {
+        const response = await CreateEvent('events', newEvent); // API call
+        return { success: true, response };
+      } catch (error) {
+        console.error('Error submitting event:', error);
+        return { success: false, error: 'API request failed' };
+      }
+    } else {
+      console.log('Validation failed');
+      return { success: false, error: 'Validation failed' };
+    }
+  };
+
+
+  return (
+    <MainContext.Provider value={{ userRegister }}>
+      {children}
+    </MainContext.Provider>
+  );
 }
 
-          return(
-                    <MainContext.Provider value={{userRegister,}}>
-                    {children}
-                    </MainContext.Provider>
-          );
-}
+
