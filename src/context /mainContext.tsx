@@ -80,7 +80,7 @@ export default function MainContextProvider({ children }: any) {
   };
 
   //Make an Event 
-  const validateAndSubmitEvent = async (newEvent: Event) => {
+  const EventMaker = async (newEvent: Event) => {
     const isValidHostName = (name: string) => name.length > 0 && name.length <= 20;
 
     const isValidDate = (event_date: Date) => event_date instanceof Date && !isNaN(event_date.getTime());
@@ -124,7 +124,7 @@ export default function MainContextProvider({ children }: any) {
 
 
   return (
-    <MainContext.Provider value={{ userRegister }}>
+    <MainContext.Provider value={{ userRegister, EventMaker }}>
       {children}
     </MainContext.Provider>
   );
