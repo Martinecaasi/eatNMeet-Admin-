@@ -13,7 +13,7 @@ export async function CreateUser(url: string, data: any) {
           return await response.json();
 }
 
-export async function GetUsers(url: string) {
+export async function GetUsers(url: string):Promise<any> {
           const response = await fetch(`${BASE_URL}/${url}`);
           if(!response.ok) 
                     throw new Error(response.statusText);

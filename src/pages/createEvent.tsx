@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
-import { MainContext } from '../context/MainContext';
+import { MainContext } from '../context /mainContext';
 import { Event } from '../types/Event';
+import "../styles/createEvent.css";
 
 export default function EventForm() {
   const { EventMaker } = useContext<any>(MainContext);  
@@ -34,9 +35,9 @@ export default function EventForm() {
     event_location: {
       city: '',
       street_Name: '',
-      street_Num: '',
-      appartment_Num: '',
-      appartment_Floor: '',
+      street_Num: 0,
+      appartment_Num: 0,
+      appartment_Floor: 0,
     },
     event_price: '',
     event_warning: ''
@@ -45,7 +46,8 @@ export default function EventForm() {
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
   function handleEventChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
-    const { name, value, type, checked } = e.target;
+    const { name, value, type } = e.target;
+    const{checked}=e.target as HTMLInputElement;
     setEvent((prevEvent) => ({
       ...prevEvent,
       [name]: type === 'checkbox' ? checked : value,
@@ -77,6 +79,7 @@ export default function EventForm() {
   }
 
   return (
+          <div>
     <form onSubmit={handleSubmit}>
       <h2>Event Form</h2>
 
@@ -102,7 +105,7 @@ export default function EventForm() {
         value={event.event_date.toISOString().substring(0, 10)}
         onChange={(e) => handleEventChange({
           ...e,
-          target: { ...e.target, value: new Date(e.target.value) },
+          target: { ...e.target, value: new Date(e.target.value).toISOString() },
         })}
       />
 
@@ -184,5 +187,7 @@ export default function EventForm() {
 
       <button type="submit">Submit Event</button>
     </form>
+    </div>
   );
+
 }
