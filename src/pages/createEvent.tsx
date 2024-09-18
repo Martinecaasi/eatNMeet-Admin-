@@ -39,7 +39,7 @@ export default function EventForm() {
       appartment_Num: 0,
       appartment_Floor: 0,
     },
-    event_price: '',
+    event_price:0,
     event_warning: ''
   });
 

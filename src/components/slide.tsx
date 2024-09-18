@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import '../styles/index.css'; 
-import '../styles/slider.css';
+import '../styles/slide.css';
 import React from 'react';
 
 export default function Slide() {
@@ -16,7 +15,7 @@ export default function Slide() {
     return () => clearInterval(interval);
   }, []);
 
-  const totalSlides = 12; 
+  const totalSlides = 3; 
 
   const settings = {
     dots: true,
@@ -45,7 +44,6 @@ export default function Slide() {
     ]
   };
 
-  // Array of text content for each slide
   const slideTexts = [
     'Welcome to Eat N Meet! A revolutionary social platform connecting people through a love of food.',
     'Join events based on your interests, like Italian night, sushi party, or a picnic with global cuisine.',
@@ -57,12 +55,12 @@ export default function Slide() {
       <Slider {...settings}>
         {[...Array(totalSlides).keys()].map((index) => (
           <div key={index} className="slider-container">
-            {/* Image for each slide */}
+
             <img
               src={`../src/images/slide/${index + 1}.jpg`}
               alt={`Slide ${index + 1}`}
-              width={1000}
-              height={500}
+              width={500}
+              height={250}
             />
             <div className="slide-text">
               <h2>{slideTexts[index]}</h2>

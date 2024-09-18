@@ -1,4 +1,5 @@
 export type user={
+        _id?:string,
           costumerNum?:number,
           user_id:number,
           user_lastName:string,
@@ -10,7 +11,7 @@ export type user={
           user_image:string,
           user_phoneNumber:string,
           user_allergies?:string,
-          user_kosher:boolean,
+          user_kosher:string,
           user_reviews?:String,
           user_eventCounter?:number,
           user_cancellationCounter?:number,

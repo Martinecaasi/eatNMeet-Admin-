@@ -1,5 +1,5 @@
 export type Event = {
-        _id: string,
+        _id?: string,
           event_hostLName: string,
           event_hostFName: string,
           event_date: Date,

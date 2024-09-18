@@ -3,11 +3,11 @@ import "../styles/register.css";
 import { MainContext } from '../context /mainContext';
 
 export default function Register() {
-  const { userRegister } = useContext<any>(MainContext);
+  const { registerUser } = useContext<any>(MainContext);
 
   const [user, setUser] = useState<any>({
     user_id: '',
-    user_lstName: '',
+    user_lastName: '',
     user_firstName: '',
     user_address: '',
     user_email: '',
@@ -23,12 +23,12 @@ export default function Register() {
   const [address, setAddress] = useState<any>({
     city: 'City',
     street_Name: 'Street Name',
-    street_Num: 'Street Number',
-    appartment_Num: 'Appartment Number',
-    appartment_Floor: 'Floor',
+    street_Num: '', // Use string initially, then convert to number
+    appartment_Num: '',
+    appartment_Floor: '',
   });
 
-  function handleUserChange(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleUserChange(e: React.ChangeEvent<HTMLInputElement> ) {
     const { name, value } = e.target;
     setUser((prevUser: any) => ({
       ...prevUser,
@@ -46,17 +46,25 @@ export default function Register() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    
-    const userWithDateObject = {
-      ...user,
-      user_birthdate: new Date(user.user_birthdate),
+
+    // Ensure the numeric fields are converted to numbers
+    const addressWithNumbers = {
+      ...address,
+      street_Num: Number(address.street_Num),
+      appartment_Num: Number(address.appartment_Num),
+      appartment_Floor: Number(address.appartment_Floor),
     };
 
-    console.log('User:', userWithDateObject);
-    console.log('Address:', address);
-    
-    const response = await userRegister(userWithDateObject);
-    
+    const userWithAddress = {
+      ...user,
+      user_address: addressWithNumbers, // Ensure address is added here
+      user_birthdate: new Date(user.user_birthdate), // Convert birthdate to Date object
+    };
+
+    console.log('User with Address:', userWithAddress); // Log the full object to verify
+
+    const response = await registerUser(userWithAddress);
+
     if (response) {
       console.log('User Register:', response);
     } else {
@@ -77,9 +85,9 @@ export default function Register() {
         />
         <input
           type="text"
-          name="user_lstName"
+          name="user_lastName"
           placeholder="Last Name"
-          value={user.user_lstName}
+          value={user.user_lastName}
           onChange={handleUserChange}
         />
         <input
@@ -130,13 +138,15 @@ export default function Register() {
           value={user.user_allergies}
           onChange={handleUserChange}
         />
-        <input
-          type="text"
+        <select
           name="user_kosher"
-          placeholder="Kosher"
           value={user.user_kosher}
           onChange={handleUserChange}
-        />
+        >
+          <option value="">Select Kosher Status</option>
+          <option value="kosher">Kosher</option>
+          <option value="non-kosher">Non-Kosher</option>
+        </select>
 
         <h2>Address</h2>
         <input
