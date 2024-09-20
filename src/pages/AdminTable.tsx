@@ -9,9 +9,9 @@ export default function AdminTable() {
   useEffect(() => {
     async function fetchData() {
       const userData = await getUser();
-      setUsers(userData);
+      setUsers(userData || []);  // Fallback to an empty array if null or undefined
       const eventData = await getEvent();
-      setEvents(eventData);
+      setEvents(eventData || []);  // Fallback to an empty array if null or undefined
     }
     fetchData();
   }, []);
@@ -39,17 +39,23 @@ export default function AdminTable() {
           </tr>
         </thead>
         <tbody>
-          {users.map((user) => (
-            <tr key={user._id}>
-              <td>{user.user_id}</td>
-              <td>{`${user.user_firstName} ${user.user_lastName}`}</td>
-              <td>{user.user_email}</td>
-              <td>
-                <button onClick={() => window.location.href = `/edit-user/${user._id}`}>Edit</button>
-                <button onClick={() => handleDeleteUserById(user._id)}>Delete</button>
-              </td>
+          {users && users.length > 0 ? ( // Check if users exist and have length
+            users.map((user) => (
+              <tr key={user._id}>
+                <td>{user.user_id}</td>
+                <td>{`${user.user_firstName} ${user.user_lastName}`}</td>
+                <td>{user.user_email}</td>
+                <td>
+                  <button onClick={() => window.location.href = `/edit-user/${user._id}`}>Edit</button>
+                  <button onClick={() => handleDeleteUserById(user._id)}>Delete</button>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan={4}>No users found</td>
             </tr>
-          ))}
+          )}
         </tbody>
       </table>
 
@@ -64,17 +70,23 @@ export default function AdminTable() {
           </tr>
         </thead>
         <tbody>
-          {events.map((event) => (
-            <tr key={event._id}>
-              <td>{event.event_id}</td>
-              <td>{`${event.event_hostFName} ${event.event_hostLName}`}</td>
-              <td>{new Date(event.event_date).toLocaleDateString()}</td>
-              <td>
-                <button onClick={() => window.location.href = `/edit-event/${event._id}`}>Edit</button>
-                <button onClick={() => handleDeleteEventById(event._id)}>Delete</button>
-              </td>
+          {events && events.length > 0 ? ( // Check if events exist and have length
+            events.map((event) => (
+              <tr key={event._id}>
+                <td>{event.event_id}</td>
+                <td>{`${event.event_hostFName} ${event.event_hostLName}`}</td>
+                <td>{new Date(event.event_date).toLocaleDateString()}</td>
+                <td>
+                  <button onClick={() => window.location.href = `/edit-event/${event._id}`}>Edit</button>
+                  <button onClick={() => handleDeleteEventById(event._id)}>Delete</button>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan={4}>No events found</td>
             </tr>
-          ))}
+          )}
         </tbody>
       </table>
 

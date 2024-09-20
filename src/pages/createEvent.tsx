@@ -26,6 +26,7 @@ export default function EventForm() {
   ];
 
   const [event, setEvent] = useState<Event>({
+    maxParticipants: 0,
     event_hostLName: '',
     event_hostFName: '',
     event_date: new Date(),
@@ -40,7 +41,8 @@ export default function EventForm() {
       appartment_Floor: 0,
     },
     event_price:0,
-    event_warning: ''
+    event_warning: '',
+    event_Participants: [],
   });
 
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -145,6 +147,22 @@ export default function EventForm() {
         name="event_price"
         placeholder="Price"
         value={event.event_price}
+        onChange={handleEventChange}
+      />
+
+      <input
+        type="text"
+        name="event_warning"
+        placeholder="Warning"
+        value={event.event_warning}
+        onChange={handleEventChange}
+      />
+
+      <input
+        type="number"
+        name="maxParticipants"
+        placeholder="Maximum Participants"
+        value={event.maxParticipants}
         onChange={handleEventChange}
       />
 

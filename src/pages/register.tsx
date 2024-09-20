@@ -5,7 +5,7 @@ import { MainContext } from '../context /mainContext';
 export default function Register() {
   const { registerUser } = useContext<any>(MainContext);
 
-  const [user, setUser] = useState<any>({
+  const [user, setUser] = useState({
     user_id: '',
     user_lastName: '',
     user_firstName: '',
@@ -16,21 +16,21 @@ export default function Register() {
     user_image: '',
     user_phoneNumber: '',
     user_allergies: '',
-    user_kosher: '',
+    user_kosher: '', 
     user_reviews: ''
   });
 
-  const [address, setAddress] = useState<any>({
+  const [address, setAddress] = useState({
     city: 'City',
     street_Name: 'Street Name',
-    street_Num: '', // Use string initially, then convert to number
+    street_Num: '',
     appartment_Num: '',
     appartment_Floor: '',
   });
 
-  function handleUserChange(e: React.ChangeEvent<HTMLInputElement> ) {
+  function handleUserChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     const { name, value } = e.target;
-    setUser((prevUser: any) => ({
+    setUser((prevUser) => ({
       ...prevUser,
       [name]: value,
     }));
@@ -38,7 +38,7 @@ export default function Register() {
 
   function handleAddressChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
-    setAddress((prevAddress: any) => ({
+    setAddress((prevAddress) => ({
       ...prevAddress,
       [name]: value,
     }));
@@ -47,28 +47,32 @@ export default function Register() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    // Ensure the numeric fields are converted to numbers
-    const addressWithNumbers = {
-      ...address,
-      street_Num: Number(address.street_Num),
-      appartment_Num: Number(address.appartment_Num),
-      appartment_Floor: Number(address.appartment_Floor),
-    };
+    try {
+      // Ensure the numeric fields are converted to numbers
+      const addressWithNumbers = {
+        ...address,
+        street_Num: Number(address.street_Num),
+        appartment_Num: Number(address.appartment_Num),
+        appartment_Floor: Number(address.appartment_Floor),
+      };
 
-    const userWithAddress = {
-      ...user,
-      user_address: addressWithNumbers, // Ensure address is added here
-      user_birthdate: new Date(user.user_birthdate), // Convert birthdate to Date object
-    };
+      const userWithAddress = {
+        ...user,
+        user_address: addressWithNumbers, 
+        user_birthdate: new Date(user.user_birthdate),
+      };
 
-    console.log('User with Address:', userWithAddress); // Log the full object to verify
+      console.log('User with Address:', userWithAddress);
 
-    const response = await registerUser(userWithAddress);
+      const response = await registerUser(userWithAddress);
 
-    if (response) {
-      console.log('User Register:', response);
-    } else {
-      console.log('Error during user registration');
+      if (response) {
+        console.log('User Registered:', response);
+      } else {
+        console.error('Error during user registration');
+      }
+    } catch (error) {
+      console.error('Error during submission:', error);
     }
   }
 
