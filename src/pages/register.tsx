@@ -17,7 +17,6 @@ export default function Register() {
     user_phoneNumber: '',
     user_allergies: '',
     user_kosher: '', 
-    user_reviews: ''
   });
 
   const [address, setAddress] = useState({
@@ -48,7 +47,6 @@ export default function Register() {
     e.preventDefault();
 
     try {
-      // Ensure the numeric fields are converted to numbers
       const addressWithNumbers = {
         ...address,
         street_Num: Number(address.street_Num),
@@ -58,7 +56,8 @@ export default function Register() {
 
       const userWithAddress = {
         ...user,
-        user_address: addressWithNumbers, 
+        user_id: Number(user.user_id), 
+        user_address: addressWithNumbers,
         user_birthdate: new Date(user.user_birthdate),
       };
 
@@ -155,35 +154,30 @@ export default function Register() {
         <h2>Address</h2>
         <input
           type="text"
-          name="city"
           placeholder="City"
           value={address.city}
           onChange={handleAddressChange}
         />
         <input
           type="text"
-          name="street_Name"
           placeholder="Street Name"
           value={address.street_Name}
           onChange={handleAddressChange}
         />
         <input
           type="text"
-          name="street_Num"
           placeholder="Street Number"
           value={address.street_Num}
           onChange={handleAddressChange}
         />
         <input
           type="text"
-          name="appartment_Num"
           placeholder="Appartment Number"
           value={address.appartment_Num}
           onChange={handleAddressChange}
         />
         <input
           type="text"
-          name="appartment_Floor"
           placeholder="Floor"
           value={address.appartment_Floor}
           onChange={handleAddressChange}

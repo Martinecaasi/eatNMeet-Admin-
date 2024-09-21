@@ -1,21 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import '../styles/slide.css';
+import '../styles/slide.css'; // Assuming the CSS file is in the styles folder
 import React from 'react';
 
 export default function Slide() {
-  const [, setCurrentSlide] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prevSlide) => (prevSlide + 1) % totalSlides);
-    }, 10000); 
-    return () => clearInterval(interval);
-  }, []);
-
-  const totalSlides = 3; 
 
   const settings = {
     dots: true,
@@ -28,46 +20,65 @@ export default function Slide() {
     beforeChange: (_oldIndex: any, newIndex: any) => setCurrentSlide(newIndex),
     responsive: [
       {
-        breakpoint: 768, 
+        breakpoint: 768,
         settings: {
           slidesToShow: 1,
-          slidesToScroll: 1
-        }
+          slidesToScroll: 1,
+        },
       },
       {
         breakpoint: 480,
         settings: {
           slidesToShow: 1,
-          slidesToScroll: 1
-        }
-      }
-    ]
+          slidesToScroll: 1,
+        },
+      },
+    ],
   };
 
-  const slideTexts = [
-    'Welcome to Eat N Meet! A revolutionary social platform connecting people through a love of food.',
-    'Join events based on your interests, like Italian night, sushi party, or a picnic with global cuisine.',
-    'Host guests for home-cooked meals, enjoy new flavors, and make new friends.'
+  const slideContents = [
+    {
+      image: '../src/images/slide/1a.jpg',
+      title: 'Welcome to Eat N Meet!',
+      text: 'A revolutionary social platform connecting people through a love of food.',
+      backgroundColor: '#F9C194', 
+    },
+    {
+      image: '../src/images/slide/2a.jpg',
+      title: 'Join Events',
+      text: 'Join events based on your interests, like Italian night, sushi party, or a picnic with global cuisine.',
+      backgroundColor: '#F598B6', 
+    },
+    {
+      image: '../src/images/slide/3a.jpg',
+      title: 'Host Guests',
+      text: 'Host guests for home-cooked meals, enjoy new flavors, and make new friends.',
+      backgroundColor: '#8EDAD9',
+    },
   ];
 
   return (
-    <>
+    <div
+      className="slider-background"
+      style={{
+        backgroundColor: slideContents[currentSlide].backgroundColor, // Dynamic background color
+      }}
+    >
       <Slider {...settings}>
-        {[...Array(totalSlides).keys()].map((index) => (
-          <div key={index} className="slider-container">
-
-            <img
-              src={`../src/images/slide/${index + 1}.jpg`}
-              alt={`Slide ${index + 1}`}
-              width={500}
-              height={250}
-            />
-            <div className="slide-text">
-              <h2>{slideTexts[index]}</h2>
-            </div>
+        {slideContents.map((slide, index) => (
+          <div key={index} className="landing-container">
+            <section className="onboarding-section">
+              <div className="onboarding-image">
+                <img src={slide.image} alt={slide.title} />
+              </div>
+              <div className="onboarding-text">
+                <h1>{slide.title}</h1>
+                <p>{slide.text}</p>
+              </div>
+            </section>
           </div>
         ))}
       </Slider>
-    </>
+    </div>
   );
 }

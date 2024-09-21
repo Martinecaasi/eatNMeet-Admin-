@@ -17,7 +17,7 @@ export default function EditUser({ _id }: { _id: string }) {
     user_phoneNumber: '',
     user_allergies: '',
     user_kosher: '',
-    user_reviews: ''
+    user_about: '',
   });
 
   const [address, setAddress] = useState<any>({
@@ -186,7 +186,7 @@ export default function EditUser({ _id }: { _id: string }) {
           value={address.appartment_Floor}
           onChange={handleAddressChange}
         />
-        <button type="submit">Update</button>
+        <button type="submit">Update User</button>
       </form>
     </div>
   );

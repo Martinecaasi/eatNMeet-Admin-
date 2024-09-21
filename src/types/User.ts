@@ -12,14 +12,12 @@ export type user={
           user_phoneNumber:string,
           user_allergies?:string,
           user_kosher:string,
-          user_reviews?:String,
-          user_eventCounter?:number,
-          user_cancellationCounter?:number,
-          user_hostingCounter?:number
+          user_about?:string
+         
 }
 
 export type Address={
-        city:string,
+        city?:string,
         street_Name:string,
         street_Num:number,
         appartment_Num:number,

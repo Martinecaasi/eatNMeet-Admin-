@@ -7,13 +7,15 @@ import EditUser from './pages/EditUser';
 import EditEvent from './pages/EditEvent';
 import AdminTable from './pages/AdminTable';
 import UserPage from './pages/UserPage';
+import Login from './pages/loginPage';
 
 export const router = createBrowserRouter([
   { path: '/', element: <Homepage/> },
+  {path:'/Login', element:<Login/>},
   { path: '/Register', element: <Register/> },
-  {path:'/Edit/_id:', element:<EditUser _id={''}/>},
+  {path:'/EditUser/_id:', element:<EditUser _id={''}/>},
   { path: '/createEvent', element: <CreateEvent /> },
-  {path:'/Edit/_id:', element:<EditEvent _id={''}/>},
+  {path:'/EditEvent/_id:', element:<EditEvent _id={''}/>},
   {path:'/AdminTable',element:<AdminTable/>},
   {path:'/UserPage',element:<UserPage/>},  
 ]);

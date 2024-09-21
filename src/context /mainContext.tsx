@@ -9,19 +9,48 @@ export const MainContext = createContext({});
 export default function MainContextProvider({ children }: any) {
   const [users, setUsers] = useState<user[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
+  const citiesInIsrael = [
+    "Tel Aviv",
+    "Jerusalem",
+    "Haifa",
+    "Eilat",
+    "Ashdod",
+    "Beersheba",
+    "Netanya",
+    "Rishon LeZion",
+    "Herzliya",
+    "Hadera",
+    "Rehovot",
+    "Holon",
+    "Bat Yam",
+    "Petah Tikva",
+    "Kfar Saba",
+    "Ashkelon",
+    "Nahariya",
+    "Tiberias",
+    "Ramat Gan",
+    "Givatayim"
+  ];
+  
+  const foodTypes = [
+    "Afghan", "Albanian", "American", "Armenian", "Asian", "Austrian", 
+    "Azerbaijani", "Bangladeshi", "Belgian", "Belarusian", "Bolivian", 
+    "Bosnian", "Brazilian", "Bulgarian", "Caribbean", "Chilean", 
+    "Chinese", "Colombian", "Croatian", "Czech", "Danish", "Dominican", 
+    "Dutch", "Egyptian", "Emirati", "Eritrean", "Estonian", "Ethiopian", 
+    "Filipino", "Finnish", "French", "Georgian", "German", "Greek", 
+    "Haitian", "Hungarian", "Icelandic", "Indian", "Indonesian", "Iranian", 
+    "Iraqi", "Irish", "Israeli", "Italian", "Japanese", "Jordanian", "Kazakh", 
+    "Korean", "Latvian", "Lebanese", "Lithuanian", "Malaysian", "Mexican", 
+    "Moldovan", "Mongolian", "Moroccan", "Nepalese", "Norwegian", "Omani", 
+    "Pakistani", "Palestinian", "Paraguayan", "Peruvian", "Polish", 
+    "Portuguese", "Puerto Rican", "Qatari", "Romanian", "Russian", 
+    "Saudi Arabian", "Scottish", "Serbian", "Slovak", "Spanish", "Sri Lankan", 
+    "Sudanese", "Swedish", "Swiss", "Syrian", "Thai", "Tibetan", "Tunisian", 
+    "Turkish", "Ukrainian", "Uruguayan", "Uzbek", "Venezuelan", "Vietnamese", 
+    "Welsh", "Yemeni"
+  ];
 
-  //Unique Costumer number
-  const generateRandomCustomerNum = async (existingUsers: any[]): Promise<number> => {
-    let customerNum=0;
-    let isUnique = false;
-  
-    while (!isUnique) {
-      customerNum = Math.floor(100000 + Math.random() * 900000); 
-      isUnique = !existingUsers.some(user => user.customerNum === customerNum);
-    }
-  
-    return customerNum;
-  };
 
   //register
   async function registerUser(newUser: {
@@ -50,7 +79,7 @@ export default function MainContextProvider({ children }: any) {
       user_kosher: '',
       user_address: '',
     };
-  
+
     const isValidId = (user_id: number) => user_id > 0 && user_id <= 999999999;
     const isValidEmail = (user_email: string) =>
       /^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$/.test(user_email);
@@ -75,7 +104,7 @@ export default function MainContextProvider({ children }: any) {
       typeof user_address.street_Num === 'number' &&
       typeof user_address.appartment_Num === 'number' &&
       typeof user_address.appartment_Floor === 'number';
-  
+
     if (!isValidId(newUser.user_id)) validationErrors.user_id = 'Invalid ID';
     if (!isValidEmail(newUser.user_email)) validationErrors.user_email = 'Invalid Email';
     if (!isValidFirstname(newUser.user_firstName)) validationErrors.user_firstName = 'Invalid First Name';
@@ -87,9 +116,9 @@ export default function MainContextProvider({ children }: any) {
     if (!isValidAllergies(newUser.user_allergies)) validationErrors.user_allergies = 'Invalid Allergies';
     if (!isValidKosher(newUser.user_kosher)) validationErrors.user_kosher = 'Invalid Kosher field';
     if (!isValidAddress(newUser.user_address)) validationErrors.user_address = 'Invalid Address';
-  
+
     const hasErrors = Object.values(validationErrors).some(error => error !== '');
-  
+
     if (hasErrors) {
       console.log('Validation failed:', validationErrors);
       alert(
@@ -101,33 +130,24 @@ export default function MainContextProvider({ children }: any) {
       );
       return null;
     }
-  
+
     try {
       const existingUsers = await GetUsers('Users/getAll');
-  
-      const usersArray = Array.isArray(existingUsers) ? existingUsers : [];
-  
-      const userExists = usersArray.some(
-        (user: { user_id: number; user_email: string }) =>
-          user.user_id === newUser.user_id || user.user_email === newUser.user_email
-      );
-  
+      const usersArray = Array.isArray(existingUsers.users) ? existingUsers.users : [];
+      const userExists = usersArray.some((user: any) => user.user_id === newUser.user_id || user.user_email === newUser.user_email);
+
       if (userExists) {
-        console.log('User with this Email or ID is already registered.');
         alert('User with this Email or ID is already registered.');
         return null;
       }
-  
-      const customerNum = await generateRandomCustomerNum(usersArray);
-  
-      const completeUser = {
-        ...newUser,
-        customerNum,
-      };
-  
-      const response = await CreateUser('Users/Register', completeUser);
-      setUsers((prevUsers: any[]) => [...prevUsers, { ...completeUser, _id: response._id }]);
-      return response;
+
+      const response = await CreateUser('Users/Register', newUser);
+      if (response) {
+        setUsers((prevUsers: any[]) => [...prevUsers, { ...newUser, _id: response._id }]);
+        return response;
+      } else {
+        console.error('Error during user registration');
+      }
     } catch (error) {
       console.error('Error registering user:', error);
       return null;
@@ -135,13 +155,17 @@ export default function MainContextProvider({ children }: any) {
   }
   
   //Get User
-
-  const getUser = async (_id: string) => {
+  const getUser = async (_id?: string) => {
     try {
-      const user = await GetUsers(`users/${_id}`);
-      return user;
+      if (_id) {
+        const user = await GetUsers(`Users/${_id}`);
+        return user;
+      } else {
+        const allUsers = await GetUsers('Users/getAll');
+        return allUsers.users; 
+      }
     } catch (error) {
-      console.error('Error fetching user:', error);
+      console.error('Error fetching user(s):', error);
       return null;
     }
   };
@@ -160,8 +184,8 @@ export default function MainContextProvider({ children }: any) {
     user_allergies: string;
     user_kosher: string;
     user_address: Address;
+    user_about?: string;
   }) => {
-    // אובייקט לשמירת תוצאות ה-validation
     let validationErrors = {
       user_id: '',
       user_email: '',
@@ -174,9 +198,9 @@ export default function MainContextProvider({ children }: any) {
       user_allergies: '',
       user_kosher: '',
       user_address: '',
+      user_about: '',
     };
   
-    // פונקציות הבדיקה (כמו ב-registerUser)
     const isValidId = (user_id: number) => user_id > 0 && user_id <= 9;
     const isValidEmail = (user_email: string) =>
       /^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$/.test(user_email);
@@ -201,6 +225,7 @@ export default function MainContextProvider({ children }: any) {
       typeof user_address.street_Num === 'number' &&
       typeof user_address.appartment_Num === 'number' &&
       typeof user_address.appartment_Floor === 'number';
+
   
     // בדיקת כל שדה ועדכון שגיאות בהתאם
     if (!isValidId(updatedUser.user_id)) validationErrors.user_id = 'Invalid ID';
@@ -233,9 +258,7 @@ export default function MainContextProvider({ children }: any) {
   
     try {
       const response = await UpdateUser(`users/${_id}`, updatedUser);
-      setUsers((prevUsers) =>
-        prevUsers.map((user) => (user._id === _id ? response : user))
-      );
+      setUsers((prevUsers) => prevUsers.map(user => (user._id === _id ? response : user)));
       return response;
     } catch (error) {
       console.error('Error updating user:', error);
@@ -247,7 +270,7 @@ export default function MainContextProvider({ children }: any) {
   const handleDeleteUser = async (_id: string) => {
     try {
       const response = await DeleteUserPhisically(_id);
-      setUsers(prevUsers => prevUsers.filter(user => user._id !== _id)); 
+      setUsers(prevUsers => prevUsers.filter(user => user._id !== _id));
       return response;
     } catch (error) {
       console.error('Error deleting user:', error);
@@ -319,27 +342,32 @@ export default function MainContextProvider({ children }: any) {
     const completeEvent = { ...newEvent };
   
     try {
-      const response = await CreateEvent('events', newEvent);
-      setEvents((prevEvents: any[]) => [...prevEvents, { ...completeEvent, _id: response._id }]);
+      const response = await CreateEvent('events', completeEvent);
+      setEvents(prevEvents => [...prevEvents, { ...completeEvent, _id: response._id }]);
       return response;
     } catch (error) {
-      console.error('Error submitting event:', error);
-      return { success: false, error: 'API request failed' };
+      console.error('Error creating event:', error);
+      return null;
     }
   }
   
+  const getEvent = async (_id?: string) => {
+    try {
+      if (_id) {
+        const event = await GetEvents(`Events/${_id}`);
+        return event;
+      } else {
+        const allEvents = await GetEvents('Events/GetAllEvents'); 
+        return allEvents;
+      }
+    } catch (error) {
+      console.error('Error fetching event(s):', error);
+      return null;
+    }
+  };
 
- async function getEvent(_id: string) {
-  try {
-    const response = await GetEvents(`events/${_id}`);
-    return response;
-  } catch (error) {
-    console.error('Error fetching event:', error);
-    return null;
-  }
-}
 
-async function updateEvent(_id: string, updatedEvent: Event) {
+  const updateEvent = async (_id: string, updatedEvent: Event) => {
   let validationErrors = {
     event_hostFName: '',
     event_hostLName: '',
@@ -354,7 +382,7 @@ async function updateEvent(_id: string, updatedEvent: Event) {
   const isValidDate = (event_date: Date) => event_date instanceof Date && !isNaN(event_date.getTime());
   const isValidTime = (event_time: string) => event_time.length > 0;
   const isValidFoodType = (foodType: string) => foodType.length > 0;
-  const isValidPrice = (event_price: string | number) => typeof event_price === 'number' && event_price >= 0;
+  const isValidPrice = (event_price:number) => typeof event_price === 'number' && event_price >= 0;
   const isValidLocation = (event_location: Address) =>
     typeof event_location === 'object' &&
     event_location.city.length > 0 &&
@@ -388,14 +416,12 @@ async function updateEvent(_id: string, updatedEvent: Event) {
   const completeEvent = { ...updatedEvent };
 
   try {
-    const response = await UpdateEvent(`events/${_id}`, completeEvent);
-    setEvents((prevEvents: any[]) =>
-      prevEvents.map(event => (event._id === _id ? { ...response } : event))
-    );
-    return { success: true, data: response };
+    const response = await UpdateEvent(`Events/${_id}`, completeEvent);
+    setEvents(prevEvents => prevEvents.map(event => (event._id === _id ? response : event)));
+    return response;
   } catch (error) {
     console.error('Error updating event:', error);
-    return { success: false, error: 'API request failed' };
+    return null;
   }
 }
 
@@ -404,7 +430,7 @@ async function updateEvent(_id: string, updatedEvent: Event) {
 const handleDeleteEvent = async (_id: string) => {
   try {
     const response = await DeleteEventPhisically(_id);
-    setEvents(prevEvents => prevEvents.filter(event => event._id !== _id)); 
+    setEvents(prevEvents => prevEvents.filter(event => event._id !== _id));
     return response;
   } catch (error) {
     console.error('Error deleting event:', error);
@@ -429,7 +455,7 @@ const handleLogicalDeleteEvent = async (_id: string) => {
 
 
   return (
-    <MainContext.Provider value={{ registerUser,updateUser,getUser, createEvent, getEvent, updateEvent, handleDeleteEvent, handleLogicalDeleteEvent,handleLogicalDeleteUser,handleDeleteUser}}>
+    <MainContext.Provider value={{ citiesInIsrael,foodTypes,registerUser,updateUser,getUser, createEvent, getEvent, updateEvent, handleDeleteEvent, handleLogicalDeleteEvent,handleLogicalDeleteUser,handleDeleteUser}}>
       {children}
     </MainContext.Provider>
   );

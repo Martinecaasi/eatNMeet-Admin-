@@ -4,26 +4,9 @@ import { Event } from '../types/Event';
 import "../styles/createEvent.css";
 
 export default function EditEvent({ _id }: { _id: string }) {
-  const { getEvent, updateEvent } = useContext<any>(MainContext);
+  const { foodTypes,getEvent, updateEvent } = useContext<any>(MainContext);
 
-  const foodTypes = [
-          "Afghan", "Albanian", "American", "Armenian", "Asian", "Austrian", 
-          "Azerbaijani", "Bangladeshi", "Belgian", "Belarusian", "Bolivian", 
-          "Bosnian", "Brazilian", "Bulgarian", "Caribbean", "Chilean", 
-          "Chinese", "Colombian", "Croatian", "Czech", "Danish", "Dominican", 
-          "Dutch", "Egyptian", "Emirati", "Eritrean", "Estonian", "Ethiopian", 
-          "Filipino", "Finnish", "French", "Georgian", "German", "Greek", 
-          "Haitian", "Hungarian", "Icelandic", "Indian", "Indonesian", "Iranian", 
-          "Iraqi", "Irish", "Israeli", "Italian", "Japanese", "Jordanian", "Kazakh", 
-          "Korean", "Latvian", "Lebanese", "Lithuanian", "Malaysian", "Mexican", 
-          "Moldovan", "Mongolian", "Moroccan", "Nepalese", "Norwegian", "Omani", 
-          "Pakistani", "Palestinian", "Paraguayan", "Peruvian", "Polish", 
-          "Portuguese", "Puerto Rican", "Qatari", "Romanian", "Russian", 
-          "Saudi Arabian", "Scottish", "Serbian", "Slovak", "Spanish", "Sri Lankan", 
-          "Sudanese", "Swedish", "Swiss", "Syrian", "Thai", "Tibetan", "Tunisian", 
-          "Turkish", "Ukrainian", "Uruguayan", "Uzbek", "Venezuelan", "Vietnamese", 
-          "Welsh", "Yemeni"
-        ];
+ 
 
   const [event, setEvent] = useState<Event>({
     event_hostLName: '',
@@ -40,7 +23,9 @@ export default function EditEvent({ _id }: { _id: string }) {
       appartment_Floor: 0,
     },
     event_price: 0,
-    event_warning: ''
+    event_warning: '',
+    event_Participants: [],
+    maxParticipants: 0
   });
 
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -143,7 +128,7 @@ export default function EditEvent({ _id }: { _id: string }) {
           onChange={handleEventChange}
         >
           <option value="">Select Cuisine Type</option>
-          {foodTypes.map((type) => (
+          {foodTypes.map((type:any) => (
             <option key={type} value={type}>
               {type}
             </option>

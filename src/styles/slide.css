@@ -1,24 +1,66 @@
-.slider-container {
-          position: relative;
-          width: 80%;
-          height: 650px;
-        }
-        
-        .slider-container img {
-          display: cover;
-          width: 100%;
-          height: 100%;
-          object-fit:fill;
-        }
-        
-        .slide-text {
-          position: absolute;
-          text-align: center;
-          bottom: 20px;
-          left: 120px;
-          color:red;
-          font-size: 24px;
-          padding: 10px;
-          border-radius: 5px;
-        }
-        
+.slider-background {
+  transition: background-color 0.5s ease; /* Smooth background transition */
+  padding: 40px;
+}
+
+.landing-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onboarding-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.onboarding-text {
+  flex: 1;
+  padding-right: 40px; /* Space between text and image */
+}
+
+.onboarding-text h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #fff; /* Text color stays white */
+  margin-bottom: 20px;
+}
+
+.onboarding-text p {
+  font-size: 1.5rem;
+  color: #fff; /* Text color stays white */
+}
+
+.onboarding-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.onboarding-image img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%; /* Makes the image rounded */
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2); /* Adds a soft shadow */
+}
+
+@media (max-width: 768px) {
+  .onboarding-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .onboarding-text {
+    padding-right: 0;
+    margin-bottom: 20px;
+  }
+
+  .onboarding-image img {
+    width: 200px;
+    height: 200px;
+  }
+}

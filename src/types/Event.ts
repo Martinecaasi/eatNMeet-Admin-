@@ -10,12 +10,12 @@ export type Event = {
     event_kosher: boolean,
     event_foodType: string,
     event_location: Address,
-    event_price: number | string,
+    event_price: number ,
     event_warning?: string,
     event_Participants?:user[]
 }
 export type Address={
-    city:string,
+    city?:string,
     street_Name:string,
     street_Num:number,
     appartment_Num:number,
