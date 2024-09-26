@@ -1,0 +1,98 @@
+/* Container and title */
+.event-list-container {
+          background-color: white;
+          padding: 20px;
+          text-align: center;
+        }
+        
+        .event-h2 {
+          font-size: 40px;
+          color: #F84D89;
+          margin-bottom: 20px;
+        }
+        
+        /* Event card grid */
+        .event-list {
+          display: flex;
+          justify-content: center;
+          gap: 40px; /* Increased gap between cards */
+          max-width: 100%;
+          margin: 0 auto;
+        }
+        
+        /* Event card styles */
+        .event-card {
+          background-color: #f4f4f4;
+          width: 300px; /* Significantly increased width of the cards */
+          height: 250px; /* Kept height proportional */
+          display: flex;
+          flex-direction: column;
+          justify-content: space-around;
+          align-items: center;
+          border-radius: 20px;
+          box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+          cursor: pointer;
+          transition: transform 0.2s ease-in-out;
+          padding: 20px;
+        }
+        
+        .event-card:hover {
+          transform: scale(1.05);
+        }
+        
+        /* Colors for the cards */
+        .event-card:nth-child(1) {
+          background-color: #EFD1DF;
+        }
+        
+        .event-card:nth-child(2) {
+          background-color: #C5CEF1;
+        }
+        
+        .event-card:nth-child(3) {
+          background-color: #FFE087;
+        }
+        
+        /* Event text styles */
+        .event-cuisine {
+          font-weight: bold;
+          font-size: 20px; /* Increased font size */
+          color: black;
+          text-align: center;
+        }
+        
+        .event-location {
+          font-size: 18px; /* Increased font size */
+          color: #555;
+          text-align: center;
+        }
+        
+        .event-details {
+          font-size: 16px; /* Increased font size */
+          color: #777;
+          text-align: center;
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+          .event-card {
+            width: 200px; /* Adjusted width for smaller screens */
+            height: 200px;
+          }
+        
+          .event-cuisine, .event-location, .event-details {
+            font-size: 16px;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          .event-card {
+            width: 150px; /* Adjusted width for mobile screens */
+            height: 160px;
+          }
+        
+          .event-cuisine, .event-location, .event-details {
+            font-size: 14px;
+          }
+        }
+        

@@ -11,13 +11,13 @@ export type Event = {
     event_foodType: string,
     event_location: Address,
     event_price: number ,
-    event_warning?: string,
+    event_warning: string,
     event_Participants?:user[]
 }
-export type Address={
-    city?:string,
-    street_Name:string,
-    street_Num:number,
-    appartment_Num:number,
-    appartment_Floor:number,  
-}
+type Address = {
+    city: string;
+    street_Name: string;
+    street_Num: number;
+    appartment_Floor: number;  
+    appartment_Num: number;    
+  };

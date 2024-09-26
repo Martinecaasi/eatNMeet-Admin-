@@ -1,6 +1,7 @@
 import React, { useContext, useState, useEffect } from 'react';
 import "../styles/register.css";
-import { MainContext } from '../context /mainContext';
+import { MainContext } from '../context/mainContext';
+import Footer from '../components/footer';
 
 export default function EditUser({ _id }: { _id: string }) {
   const { getUser, updateUser } = useContext<any>(MainContext);
@@ -54,6 +55,12 @@ export default function EditUser({ _id }: { _id: string }) {
       [name]: value,
     }));
   }
+  const handleUserChangeDate = (newDate: string) => {
+    setUser((prevUser: any) => ({
+      ...prevUser,
+      user_birthdate: newDate, 
+    }));
+  };
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -118,8 +125,10 @@ export default function EditUser({ _id }: { _id: string }) {
         <input
           type="date"
           name="user_birthdate"
-          value={user.user_birthdate}
-          onChange={handleUserChange}
+          value={user.user_birthdate ? new Date(user.user_birthdate).toISOString().substring(0, 10) : ""}
+          max="2006-12-31"
+          min="1960-01-01"
+          onChange={(e) => handleUserChangeDate(e.target.value)}
         />
         <input
           type="text"
@@ -188,6 +197,7 @@ export default function EditUser({ _id }: { _id: string }) {
         />
         <button type="submit">Update User</button>
       </form>
+      <Footer/>
     </div>
   );
 }

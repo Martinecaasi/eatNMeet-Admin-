@@ -1,9 +1,12 @@
 import React, { useContext, useState } from 'react';
+import { MainContext } from '../context/mainContext'; 
+import Footer from '../components/footer';
 import "../styles/register.css";
-import { MainContext } from '../context /mainContext';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 
 export default function Register() {
-  const { registerUser } = useContext<any>(MainContext);
+  const { registerUser, cities } = useContext<any>(MainContext); 
 
   const [user, setUser] = useState({
     user_id: '',
@@ -35,13 +38,20 @@ export default function Register() {
     }));
   }
 
-  function handleAddressChange(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleAddressChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     const { name, value } = e.target;
     setAddress((prevAddress) => ({
       ...prevAddress,
       [name]: value,
     }));
   }
+
+  const handleUserChangeDate = (newDate: string) => {
+    setUser((prevUser: any) => ({
+      ...prevUser,
+      user_birthdate: newDate, 
+    }));
+  };
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -75,115 +85,119 @@ export default function Register() {
     }
   }
 
-  return (
-    <div>
-      <form onSubmit={handleSubmit}>
-        <h2>Register</h2>
-        <input
-          type="text"
-          name="user_id"
-          placeholder="Id Number"
-          value={user.user_id}
-          onChange={handleUserChange}
-        />
-        <input
-          type="text"
-          name="user_lastName"
-          placeholder="Last Name"
-          value={user.user_lastName}
-          onChange={handleUserChange}
-        />
-        <input
-          type="text"
-          name="user_firstName"
-          placeholder="First Name"
-          value={user.user_firstName}
-          onChange={handleUserChange}
-        />
-        <input
-          type="email"
-          name="user_email"
-          placeholder="Email"
-          value={user.user_email}
-          onChange={handleUserChange}
-        />
-        <input
-          type="password"
-          name="user_password"
-          placeholder="Password"
-          value={user.user_password}
-          onChange={handleUserChange}
-        />
-        <input
-          type="date"
-          name="user_birthdate"
-          value={user.user_birthdate}
-          onChange={handleUserChange}
-        />
-        <input
-          type="text"
-          name="user_image"
-          placeholder="Image URL"
-          value={user.user_image}
-          onChange={handleUserChange}
-        />
-        <input
-          type="text"
-          name="user_phoneNumber"
-          placeholder="Phone Number"
-          value={user.user_phoneNumber}
-          onChange={handleUserChange}
-        />
-        <input
-          type="text"
-          name="user_allergies"
-          placeholder="Allergies"
-          value={user.user_allergies}
-          onChange={handleUserChange}
-        />
-        <select
-          name="user_kosher"
-          value={user.user_kosher}
-          onChange={handleUserChange}
-        >
-          <option value="">Select Kosher Status</option>
-          <option value="kosher">Kosher</option>
-          <option value="non-kosher">Non-Kosher</option>
-        </select>
+  const handleBackClick = () => {
+    window.history.back(); 
+  };
 
-        <h2>Address</h2>
-        <input
-          type="text"
-          placeholder="City"
-          value={address.city}
-          onChange={handleAddressChange}
-        />
-        <input
-          type="text"
-          placeholder="Street Name"
-          value={address.street_Name}
-          onChange={handleAddressChange}
-        />
-        <input
-          type="text"
-          placeholder="Street Number"
-          value={address.street_Num}
-          onChange={handleAddressChange}
-        />
-        <input
-          type="text"
-          placeholder="Appartment Number"
-          value={address.appartment_Num}
-          onChange={handleAddressChange}
-        />
-        <input
-          type="text"
-          placeholder="Floor"
-          value={address.appartment_Floor}
-          onChange={handleAddressChange}
-        />
-        <button type="submit">Submit</button>
+  return (
+    <div className="register-container">
+      <button onClick={handleBackClick} className="back-button" aria-label="Go Back">
+        <FontAwesomeIcon icon={faArrowLeft} />
+      </button>      <form className="register-form" onSubmit={handleSubmit}>
+        <h2 className="register-title">Registration</h2>
+        <div className="form-grid">
+          <input
+            className="register-input"
+            type="text"
+            name="firstName"
+            placeholder="First Name"
+            onChange={handleUserChange}
+          />
+          <input
+            className="register-input"
+            type="text"
+            name="lastName"
+            placeholder="Last Name"
+            onChange={handleUserChange}
+          />
+          <input
+            className="register-input"
+            type="email"
+            name="email"
+            placeholder="Email"
+            onChange={handleUserChange}
+          />
+          <input
+            className="register-input"
+            type="password"
+            name="password"
+            placeholder="Password"
+            onChange={handleUserChange}
+          />
+          <input
+            className="register-input"
+            type="date"
+            name="birthdate"
+            placeholder="Birthdate"
+            onChange={(e) => handleUserChangeDate(e.target.value)}
+          />
+          <input
+            className="register-input"
+            type="text"
+            name="imageURL"
+            placeholder="Image URL"
+            onChange={handleUserChange}
+          />
+          <input
+            className="register-input"
+            type="text"
+            name="phoneNumber"
+            placeholder="Phone Number"
+            onChange={handleUserChange}
+          />
+          <input
+            className="register-input"
+            type="text"
+            name="allergies"
+            placeholder="Allergies"
+            onChange={handleUserChange}
+          />
+          
+          <select className="register-input" name="kosherStatus" onChange={handleUserChange}>
+            <option value="">Select Kosher Status</option>
+            <option value="kosher">Kosher</option>
+            <option value="non-kosher">Non-Kosher</option>
+          </select>
+
+          <select className="register-input" name="city" value={address.city} onChange={handleAddressChange}>
+            <option value="">Select City</option>
+            {cities.map((city:any, index:any) => (
+              <option key={index} value={city}>{city}</option>
+            ))}
+          </select>
+
+          <input
+            className="register-input"
+            type="text"
+            name="streetName"
+            placeholder="Street Name"
+            onChange={handleAddressChange}
+          />
+          <input
+            className="register-input"
+            type="text"
+            name="streetNumber"
+            placeholder="Street Number"
+            onChange={handleAddressChange}
+          />
+          <input
+            className="register-input"
+            type="text"
+            name="apartmentNumber"
+            placeholder="Apartment Number"
+            onChange={handleAddressChange}
+          />
+          <input
+            className="register-input"
+            type="text"
+            name="floor"
+            placeholder="Floor"
+            onChange={handleAddressChange}
+          />
+        </div>
+        <button type="submit" className="register-submit-button">Submit</button>
       </form>
+      <div className="footer"><Footer/></div>
     </div>
   );
 }

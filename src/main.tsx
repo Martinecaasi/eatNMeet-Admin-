@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import { router } from './routes';
-import MainContextProvider from './context /mainContext';
+import MainContextProvider from './context/mainContext';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

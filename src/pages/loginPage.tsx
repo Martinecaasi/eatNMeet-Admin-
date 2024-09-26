@@ -1,10 +1,11 @@
 import React, { useState, useContext } from 'react';
-import { MainContext } from '../context /mainContext';
+import { MainContext } from '../context/mainContext';
 import { useNavigate } from 'react-router-dom';
 import "../styles/login.css"; 
+import Footer from '../components/footer';
 
 export default function Login() {
-  const { loginUser } = useContext<any>(MainContext); 
+  const { login } = useContext<any>(MainContext);
   const navigate = useNavigate(); 
   const [credentials, setCredentials] = useState({
     email: '',
@@ -23,11 +24,16 @@ export default function Login() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const response = await loginUser(credentials);
-    if (response.success) {
-      navigate('/UserPage');
-    } else {
-      setError('Invalid email or password');
+    const response = await login(credentials.email, credentials.password);
+
+    if (response) {
+      if (response.user === 'admin') {
+        navigate('/AdminTable'); 
+      } else if (response.success) {
+        navigate('/UserPage');  
+      } else {
+        setError('Invalid email or password');
+      }
     }
   }
 
@@ -58,6 +64,9 @@ export default function Login() {
 
         <button type="submit">Login</button>
       </form>
+      <div className='loginfooter'>
+      <Footer/>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import React, { useState, useContext, useEffect } from 'react';
-import { MainContext } from '../context /mainContext';
+import { MainContext } from '../context/mainContext';
 import { Event } from '../types/Event';
 import "../styles/createEvent.css";
+import Footer from '../components/footer';
 
 export default function EditEvent({ _id }: { _id: string }) {
   const { foodTypes,getEvent, updateEvent } = useContext<any>(MainContext);
@@ -182,6 +183,7 @@ export default function EditEvent({ _id }: { _id: string }) {
 
         <button type="submit">Update Event</button>
       </form>
+      <Footer/>
     </div>
   );
 }

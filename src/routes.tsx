@@ -5,9 +5,10 @@ import React from 'react';
 import Homepage from './pages/Homepage';
 import EditUser from './pages/EditUser';
 import EditEvent from './pages/EditEvent';
-import AdminTable from './pages/AdminTable';
 import UserPage from './pages/UserPage';
 import Login from './pages/loginPage';
+import AdminTable from './pages/AdminTable';
+
 
 export const router = createBrowserRouter([
   { path: '/', element: <Homepage/> },
@@ -16,6 +17,6 @@ export const router = createBrowserRouter([
   {path:'/EditUser/_id:', element:<EditUser _id={''}/>},
   { path: '/createEvent', element: <CreateEvent /> },
   {path:'/EditEvent/_id:', element:<EditEvent _id={''}/>},
-  {path:'/AdminTable',element:<AdminTable/>},
-  {path:'/UserPage',element:<UserPage/>},  
+  {path:'/UserPage',element:<UserPage/>},
+  {path:'/AdminTable',element:<AdminTable/>},  
 ]);

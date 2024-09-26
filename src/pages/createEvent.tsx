@@ -1,7 +1,8 @@
 import React, { useState, useContext } from 'react';
-import { MainContext } from '../context /mainContext';
+import { MainContext } from '../context/mainContext';
 import { Event } from '../types/Event';
 import "../styles/createEvent.css";
+import Footer from '../components/footer';
 
 export default function EventForm() {
   const { EventMaker, foodTypes} = useContext<any>(MainContext);  
@@ -188,6 +189,7 @@ export default function EventForm() {
 
       <button type="submit">Submit Event</button>
     </form>
+    <Footer/>
     </div>
   );
 
