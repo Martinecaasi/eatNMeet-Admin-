@@ -182,11 +182,11 @@ export async function GetEvent(url: string, id: string) {
 }
 
 
-export async function UpdateEvent(id: string, _id: string, completeEvent: { maxParticipants: number; _id?: string; event_hostLName: string; event_hostFName: string; event_date: Date; event_time: string; event_kosher: boolean; event_foodType: string; event_location: { city: string; street_Name: string; street_Num: number; appartment_Floor: number; appartment_Num: number; }; event_price: number; event_warning: string; event_Participants?: user[]; }, updatedEvent: Event): Promise<Event> {
-  const response = await fetch(`${BASE_URL}/Events/${id}`, {
+export async function UpdateEvent( _id: string, data: Event): Promise<Event> {
+  const response = await fetch(`${BASE_URL}/Events/${_id}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(updatedEvent),
+    body: JSON.stringify(data),
   });
 
   if (!response.ok) {
