@@ -65,7 +65,7 @@ body {
           background-color: #45a049;
         }
         
-        /* Error message styling */
+        
         .error {
           color: red;
           font-size: 14px;
@@ -73,7 +73,7 @@ body {
           margin-bottom: 10px;
         }
         
-        /* Specific styling for form layout */
+        
         input[type="date"],
         input[type="time"],
         select {

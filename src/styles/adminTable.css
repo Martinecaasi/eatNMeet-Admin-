@@ -1,6 +1,4 @@
-/* AdminTable.css */
 
-/* Container styling */
 .admin-container {
   padding: 20px;
   font-family: Arial, sans-serif;
@@ -42,7 +40,6 @@ h1 {
   overflow-x: auto;
 }
 
-/* Table styling */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -50,7 +47,7 @@ table {
 }
 
 th, td {
-  padding: 15px 20px; /* Increase the padding for more space */
+  padding: 15px 20px; 
   text-align: left;
   border-bottom: 1px solid #ddd;
 }
@@ -58,27 +55,25 @@ th, td {
 th {
   background-color: #4CAF50;
   color: white;
-  font-size: 16px; /* Larger font for header */
+  font-size: 16px; 
 }
 
-/* Adjusting the input width for better layout */
 td input, td select, td textarea {
-  width: 150px; /* Adjust width to make the input fields wider */
+  width: 150px; 
   padding: 10px;
   margin: 4px 0;
   box-sizing: border-box;
   border: 1px solid #ccc;
   border-radius: 4px;
-  font-size: 14px; /* Increase font size */
+  font-size: 14px;
 }
 
-/* Wider input fields for email, address, etc. */
 td input[type="text"], td input[type="email"], td input[type="number"], td textarea {
-  width: 180px; /* Widen specific inputs */
+  width: 180px; 
 }
 
 td select {
-  width: 120px; /* Slightly narrower select fields */
+  width: 120px; 
 }
 
 td img {
@@ -87,9 +82,9 @@ td img {
   border-radius: 50%;
 }
 
-/* Button styling */
+
 button {
-  padding: 10px 15px; /* Add more padding to buttons */
+  padding: 10px 15px; 
   background-color: #4CAF50;
   color: white;
   border: none;

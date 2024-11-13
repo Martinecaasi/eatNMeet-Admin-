@@ -19,6 +19,8 @@ import {
 } from '../api.ts';
 import { Address, user } from '../types/User.ts';
 import { Event } from '../types/Event.ts';
+import { Navigate } from 'react-router-dom';
+import {router} from '../routes.tsx';
 
 export const MainContext = createContext({});
 
@@ -64,7 +66,6 @@ export default function MainContextProvider({ children }: any) {
     "Vietnamese", "Welsh", "Yemeni"
   ];
 
-  // Register User
   async function registerUser(newUser: user) {
     let validationErrors = {
       user_id: '', user_email: '', user_firstName: '', user_lastName: '',
@@ -136,7 +137,6 @@ export default function MainContextProvider({ children }: any) {
     }
   }
 
-  // Get User
   const getUser = async (_id?: string) => {
     try {
       if (_id) {
@@ -152,7 +152,6 @@ export default function MainContextProvider({ children }: any) {
     }
   };
 
-  //Get All Users
   const getAllUsers = async () => {
     try {
       const allUsers = await GetUsers('Users/getAll');
@@ -163,7 +162,6 @@ export default function MainContextProvider({ children }: any) {
     }
   };
 
-  // Update User
   const updateUser = async (_id: string, updatedUser: user) => {
     let validationErrors = {
       user_id: '', user_email: '', user_firstName: '', user_lastName: '',
@@ -213,7 +211,7 @@ export default function MainContextProvider({ children }: any) {
     }
 
     try {
-      const response = await UpdateUser(`users/${_id}`,_id ,updatedUser);
+      const response = await UpdateUser(_id ,updatedUser);
       setUsers((prevUsers) => prevUsers.map(user => (user._id === _id ? response : user)));
       return response;
     } catch (error) {
@@ -222,10 +220,9 @@ export default function MainContextProvider({ children }: any) {
     }
   };
 
-  // Delete User
   const handleDeleteUser = async (_id: string) => {
     try {
-      const response = await DeleteUserPhysically(_id);
+      const response = await DeleteUserPhysically('users/Physic/delete/'+_id);
       setUsers(prevUsers => prevUsers.filter(user => user._id !== _id));
       return response;
     } catch (error) {
@@ -247,7 +244,6 @@ export default function MainContextProvider({ children }: any) {
     }
   };
 
-  // Create Event
   async function createEvent(newEvent: Event) {
     let validationErrors = {
       event_hostFName: '', event_hostLName: '', event_date: '', event_time: '',
@@ -297,7 +293,6 @@ export default function MainContextProvider({ children }: any) {
     }
   }
 
-  // Get Event
   const getEvent = async (_id?: string) => {
     try {
       if (_id) {
@@ -313,7 +308,6 @@ export default function MainContextProvider({ children }: any) {
     }
   };
 
-  // Get All Events
   const getAllEvents = async () => {
     try {
       const allEvents = await GetEvents('Events/GetAllEvents');
@@ -324,7 +318,6 @@ export default function MainContextProvider({ children }: any) {
     }
   };
 
-  // Update Event
   const updateEvent = async (_id: string, updatedEvent: Event) => {
     let validationErrors = {
       event_hostFName: '', event_hostLName: '', event_date: '', event_time: '',
@@ -365,7 +358,7 @@ export default function MainContextProvider({ children }: any) {
     const completeEvent = { ...updatedEvent };
 
     try {
-      const response = await UpdateEvent(`Events/:}`,_id ,completeEvent);
+      const response = await UpdateEvent(`Events/:}`+_id ,completeEvent);
       setEvents(prevEvents => prevEvents.map(event => (event._id === _id ? response : event)));
       return response;
     } catch (error) {
@@ -374,7 +367,6 @@ export default function MainContextProvider({ children }: any) {
     }
   };
 
-  // Delete Event
   const handleDeleteEvent = async (_id: string) => {
     try {
       const response = await DeleteEventPhysically(_id);
@@ -399,7 +391,6 @@ export default function MainContextProvider({ children }: any) {
     }
   };
 
-  // Search Filtered Events
   async function SearchFilteredEvents(filters: any) {
     try {
       const res = await SearchEvents('/Events/SearchEvent', filters);
@@ -410,7 +401,6 @@ export default function MainContextProvider({ children }: any) {
     }
   }
 
-  // Fetch Events
   async function fetchEvents() {
     try {
       const res = await GetEvents('Events/GetAllEvents');
@@ -421,7 +411,6 @@ export default function MainContextProvider({ children }: any) {
     }
   }
 
-  // Fetch Registered Events for the User
   async function registeredEvents() {
     let userId = currentUser?._id;
     if (userId) {
@@ -434,24 +423,27 @@ export default function MainContextProvider({ children }: any) {
     }
   }
 
-  // Login
   async function login(email: string, password: string): Promise<boolean> {
     try {
       const response = await LoginUser('Users/Login', email, password);
       if (response && response.user) {
-        setCurrentUser(response.user);  
-        return true; 
+        if (email === 'Admin@gmail.com' && password === 'Admin123') {
+          setCurrentUser({ ...response.user, isAdmin: true }); 
+         router.navigate('/AdminTable');
+        } else {
+          setCurrentUser(response.user);
+        }
+        return true;
       } else {
         throw new Error('Invalid login response');
       }
     } catch (error) {
       console.error('Login failed:', error);
-      return false;  
+      return false;
     }
   }
+  
 
-
-  // Logout
   function logout() {
     setCurrentUser(null);  
     localStorage.removeItem('currentUser');  

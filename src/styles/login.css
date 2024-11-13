@@ -82,7 +82,6 @@
   color: black;
 }
 
-/* Mobile responsiveness */
 @media (max-width: 768px) {
   .login-form {
     width: 90%;

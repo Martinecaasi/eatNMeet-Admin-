@@ -19,5 +19,5 @@ export const router = createBrowserRouter([
   { path: '/createEvent', element: <CreateEvent /> },
   {path:'/EditEvent/_id:', element:<EditEvent _id={''}/>},
   {path:'/UserPage',element:<UserPage/>},
-  {path:'/Admin',element:<AdminTable/>}
+  {path:'/AdminTable',element:<AdminTable/>}
 ]);

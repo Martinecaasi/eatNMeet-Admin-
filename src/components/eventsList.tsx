@@ -27,7 +27,7 @@ export default function EventList() {
 
   const selectRandomEvents = (events: Event[]) => {
     const shuffled = events.sort(() => 0.5 - Math.random());
-    const selected = shuffled.slice(0, itemsPerPage); // Get three random events
+    const selected = shuffled.slice(0, itemsPerPage); 
     setRandomEvents(selected);
   };
 
@@ -43,7 +43,7 @@ export default function EventList() {
     <div className="event-list-container">
       <h2 className="event-h2">Upcoming Events</h2>
       <div className="event-list">
-        {randomEvents.map((event) => (
+        {randomEvents.map((event: Event) => (
           <div
             key={event._id}
             className="event-card"

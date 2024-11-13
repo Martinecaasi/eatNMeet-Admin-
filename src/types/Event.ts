@@ -2,7 +2,7 @@ import { user } from "./User";
 
 export type Event = {
     maxParticipants:number;
-    _id?:string,
+    _id:string,
     event_hostLName: string,
     event_hostFName: string,
     event_date: Date,
@@ -13,6 +13,8 @@ export type Event = {
     event_price: number ,
     event_warning: string,
     event_Participants?:user[]
+    event_description: string,
+    event_name: string
 }
 type Address = {
     city: string;

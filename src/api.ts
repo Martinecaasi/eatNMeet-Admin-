@@ -1,4 +1,5 @@
 import { user } from "./types/User";
+import { Event } from "./types/Event";
 
 const BASE_URL = 'https://eatnmeet.onrender.com/api';
 
@@ -94,8 +95,10 @@ export async function GetUser(url: string, id: string) {
   }
 }
 
-export async function UpdateUser(id: string, _id: string, updatedUser: user): Promise<user> {
-  const response = await fetch(`${BASE_URL}/Users/Edit/${id}`, {
+export async function UpdateUser(_id: string, updatedUser: user): Promise<user> {
+  console.log(_id,updatedUser);
+
+  const response = await fetch(`${BASE_URL}/Users/Edit/${_id}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(updatedUser),
@@ -182,8 +185,9 @@ export async function GetEvent(url: string, id: string) {
 }
 
 
-export async function UpdateEvent( _id: string, data: Event): Promise<Event> {
-  const response = await fetch(`${BASE_URL}/Events/${_id}`, {
+export async function UpdateEvent(_id: string, data: Event): Promise<Event> {
+  console.log('_id', data)
+  const response = await fetch(`${BASE_URL}/Events/EditEvent/${_id}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
