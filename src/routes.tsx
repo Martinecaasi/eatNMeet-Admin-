@@ -8,6 +8,7 @@ import EditEvent from './pages/EditEvent';
 import UserPage from './pages/UserPage';
 import Login from './pages/loginPage';
 import AdminTable from './pages/AdminTable';
+import About from './pages/About';
 
 
 
@@ -19,5 +20,6 @@ export const router = createBrowserRouter([
   { path: '/createEvent', element: <CreateEvent /> },
   {path:'/EditEvent/_id:', element:<EditEvent _id={''}/>},
   {path:'/UserPage',element:<UserPage/>},
-  {path:'/AdminTable',element:<AdminTable/>}
+  {path:'/AdminTable',element:<AdminTable/>},
+  {path:'/About',element:<About/>},
 ]);

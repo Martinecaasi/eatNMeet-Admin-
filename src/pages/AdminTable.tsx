@@ -6,7 +6,7 @@ import { UpdateEvent, UpdateUser } from '../api';
 import '../styles/AdminTable.css';
 import Footer from '../components/footer';
 
-export default function AdminTable(): JSX.Element {
+export default function AdminTable() {
   const { getAllUsers, getAllEvents, handleDeleteUser, handleDeleteEvent, foodTypes, cities } = useContext<any>(MainContext);
   const [users, setUsers] = useState<user[]>([]);
   const [events, setEvents] = useState<Event[]>([]);
@@ -90,7 +90,7 @@ export default function AdminTable(): JSX.Element {
   return (
     <div>
       <div className="admin-container">
-        <h1>Admin Panel</h1>
+        <h1 className='admin-title'>Admin Panel</h1>
         <div className="circle-container">
           <div className="circle">
             <span>Amount of Users</span>
@@ -107,7 +107,6 @@ export default function AdminTable(): JSX.Element {
           <table cellPadding="10" style={{ width: '100%', marginBottom: '20px' }}>
             <thead>
               <tr>
-                <th>ID</th>
                 <th>First Name</th>
                 <th>Last Name</th>
                 <th>Email</th>
@@ -128,7 +127,6 @@ export default function AdminTable(): JSX.Element {
             <tbody>
               {users.map((user) => (
                 <tr key={user._id}>
-                  <td>{user.user_id}</td> 
                   <td>
                     <input
                       type="text"
@@ -260,7 +258,6 @@ export default function AdminTable(): JSX.Element {
             </tbody>
           </table>
 
-          {/* טבלת אירועים */}
           <h2>Events</h2>
           <table cellPadding="10" style={{ width: '100%' }}>
             <thead>

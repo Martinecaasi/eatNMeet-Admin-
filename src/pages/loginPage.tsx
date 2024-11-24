@@ -3,11 +3,13 @@ import { MainContext } from '../context/mainContext';
 import { useNavigate } from 'react-router-dom';
 import "../styles/login.css"; 
 import Footer from '../components/footer';
+import { LoginUser } from '../api';
 
 export default function Login() {
   const { login } = useContext<any>(MainContext);
   const navigate = useNavigate(); 
   const [credentials, setCredentials] = useState({
+
     email: '',
     password: ''
   });
@@ -23,19 +25,29 @@ export default function Login() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-
-    const response = await login(credentials.email, credentials.password);
-
-    if (response) {
-      if (response.user === 'admin') {
-        navigate('/AdminTable'); 
-      } else if (response.success) {
-        navigate('/UserPage');  
-      } else {
-        setError('Invalid email or password');
-      }
+    console.log('Submitting form...', credentials);
+  
+    try {
+      const response = await LoginUser('Users/Login', credentials.email, credentials.password);
+      console.log('API Response:', response);
+  
+      if (response) {
+        if (response.email === 'Admin1@gmail.com' && response.password === 'Admin1') {
+          console.log('Admin login successful');
+          alert('Welcome, Admin!');
+          navigate('/AdminTable');
+        } else {
+          console.log('User login successful');
+          alert('Welcome!');
+          navigate('/UserPage');
+        }
+      } 
+    } catch (error) {
+      console.error('Error logging in:', error);
+      alert('Login Failed. Please Try Again');
     }
   }
+  
 
   return (
     <div className="login-container">

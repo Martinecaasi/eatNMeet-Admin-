@@ -1,10 +1,12 @@
 import { user } from "./types/User";
 import { Event } from "./types/Event";
 
+
 const BASE_URL = 'https://eatnmeet.onrender.com/api';
 
 export async function CreateUser(url: string, data: any) {
   try {
+    console.log(data);
     const response = await fetch(`${BASE_URL}/${url}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -22,19 +24,35 @@ export async function CreateUser(url: string, data: any) {
 }
 
 export async function LoginUser(url: string, email: string, password: string) {
-  const response = await fetch(`${BASE_URL}/${url}`, {
+  try {
+    console.log('Logging in with:', { email, password }); 
+    const endpoint = `${BASE_URL}/${url}`; 
+    console.log('Endpoint:', endpoint); 
+
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
-          'Content-Type': 'application/json',
+        'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ user_email: email, user_password: password })
-  });
-  if (!response.ok) {
-      throw new Error(response.statusText);
-  }
+      body: JSON.stringify({ user_email: email, user_password: password }),
+    });
 
-  return await response.json();
+    console.log('Response status:', response.status); 
+    if (!response.ok) {
+      const errorDetails = await response.json().catch(() => null);
+      console.error('Login API response error:', response.status, errorDetails);
+      throw new Error(response.statusText);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error('Error in LoginUser function:', error);
+    throw error;
+  }
 }
+
+
+
 
 export async function GetUsersEvents(url: string, id: string) {
   try {

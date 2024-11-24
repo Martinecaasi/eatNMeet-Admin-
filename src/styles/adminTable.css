@@ -1,14 +1,29 @@
 
 .admin-container {
-  padding: 20px;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
   font-family: Arial, sans-serif;
-  background-color: #f9f9f9;
+  background-image: url('../images/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-h1 {
+.admin-title {
   text-align: center;
-  color: #333;
+  color: #F84D89;
   margin-bottom: 20px;
+  text-transform: capitalize;
+}
+
+h2{
+  text-align: center;
+  color: #F84D89;
+  font-size: 25px;
+
 }
 
 .circle-container {
@@ -20,7 +35,7 @@ h1 {
 .circle {
   width: 150px;
   height: 150px;
-  background-color: #4CAF50;
+  background-color: #8B9FE8;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
@@ -53,7 +68,7 @@ th, td {
 }
 
 th {
-  background-color: #4CAF50;
+  background-color: #8B9FE8;
   color: white;
   font-size: 16px; 
 }
@@ -85,7 +100,7 @@ td img {
 
 button {
   padding: 10px 15px; 
-  background-color: #4CAF50;
+  background-color: #8B9FE8;
   color: white;
   border: none;
   border-radius: 4px;
@@ -94,7 +109,7 @@ button {
 }
 
 button:hover {
-  background-color: #45a049;
+  background-color: #8B9FE8;
 }
 
 tr:hover {

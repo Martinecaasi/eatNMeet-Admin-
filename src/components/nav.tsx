@@ -31,10 +31,9 @@ function NavBar() {
       </div>
       <div className={`nav-links ${isOpen ? 'open' : ''}`}>
         <a href="/">Home</a>
-        <a href="#about">About</a>
+        <a href="/About">About</a>
         <a href="/Register">Create User</a>
         <a href="/Login">Login</a>
-        <a href="#contact">Contact Us</a>
       </div>
       <div className="hamburger" onClick={toggleMenu}>
         <span className="bar"></span>

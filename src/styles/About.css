@@ -1,0 +1,64 @@
+html, body {
+          height: 100vh;
+          margin: 0;
+          padding: 0;
+          font-family: 'Arial', sans-serif;
+          background-image: url('../images/background.png');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          background-attachment: fixed; /* קיבוע הרקע */
+      }
+      
+      .about-container {
+          display: flex; /* יישור התוכן במרכז */
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          background-color: rgba(255, 255, 255, 0.95); /* לבן עם שקיפות קלה */
+          margin: 30px auto; /* מרכז התוכן */
+          max-width: 800px; /* רוחב מקסימלי */
+          width: 90%; /* גמישות למסכים קטנים */
+          padding: 30px;
+          border-radius: 10px; /* פינות מעוגלות */
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* צל קל */
+      }
+      
+      .about-title-eat, .about-title-us {
+          font-size: 36px;
+          color: #F84D89;
+          margin-bottom: 20px;
+          text-align: center; /* מרכז כותרות */
+          font-weight: bold;
+      }
+      
+      .about-description, .about-us-des {
+          font-size: 20px;
+          line-height: 1.8; 
+          text-align: justify;
+          margin-bottom: 20px;
+          color: #555; 
+      }
+      
+      
+      .footer-About {
+          text-align: center;
+          margin-top: 20px;
+          margin-bottom: 30px;
+      }
+      
+      
+      @media (max-width: 768px) {
+          .about-container {
+              padding: 20px;
+          }
+      
+          .about-title-eat, .about-title-us {
+              font-size: 28px;
+          }
+      
+          .about-description, .about-us-des {
+              font-size: 16px;
+          }
+      }
+      

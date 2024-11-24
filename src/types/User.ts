@@ -1,6 +1,6 @@
 export type user = {
         _id?: string;
-        user_id: number;
+        user_Id: number;
         user_lastName: string;
         user_firstName: string;
         user_address: Address; 
