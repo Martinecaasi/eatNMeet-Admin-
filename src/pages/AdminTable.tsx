@@ -16,8 +16,9 @@ export default function AdminTable() {
       const usersData = await getAllUsers();
       const eventsData = await getAllEvents();
       setUsers(usersData);
-      setEvents(eventsData);
+      setEvents(eventsData.events);
       console.log('Users and Events:', usersData, eventsData);
+      console.log('Events:', eventsData);
     }
     fetchData();
   }, [getAllUsers, getAllEvents]);

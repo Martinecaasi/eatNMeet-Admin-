@@ -32,7 +32,7 @@ export default function Login() {
       console.log('API Response:', response);
   
       if (response) {
-        if (response.email === 'Admin1@gmail.com' && response.password === 'Admin1') {
+        if (response.user.user_email === 'Admin1@gmail.com') {
           console.log('Admin login successful');
           alert('Welcome, Admin!');
           navigate('/AdminTable');
