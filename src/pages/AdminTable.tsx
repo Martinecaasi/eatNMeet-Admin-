@@ -405,8 +405,10 @@ export default function AdminTable() {
                     />
                   </td>
                   <td>
+                    <div className="button-container">
                     <button onClick={() => saveEventChanges(event._id!)}>Save</button>
                     <button onClick={() => handleDeleteEvent(event._id!)}>Delete</button>
+                    </div>
                   </td>
                 </tr>
               ))}

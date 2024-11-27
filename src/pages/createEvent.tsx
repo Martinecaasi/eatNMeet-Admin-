@@ -15,7 +15,7 @@ export default function EventForm() {
     event_hostFName: '',
     event_date: new Date(),
     event_time: '',
-    event_kosher: false,
+    event_kosher: '',
     event_foodType: '',
     event_location: {
       city: '',
